@@ -8,15 +8,60 @@
     <form [formGroup]="formData" (ngSubmit)="handleSubmit()">
       <div class="field">
         <label for="email">Email</label>
-        <input id="email" name="email"  formControlName="email" type="email" autocomplete="email" placeholder="you@example.com"  />
+        <input
+          id="email"
+          name="email"
+          formControlName="email"
+          type="email"
+          autocomplete="email"
+          placeholder="you@example.com"
+        />
+        @if (formData.get('email')?.hasError('required') && formData.get('email')?.touched) {
+          <p class="text-[12px] text-red-400">Email field is required</p>
+        } @else if (formData.get('email')?.invalid && formData.get('email')?.touched) {
+          <p class="text-[12px] text-red-400">Email is not valid</p>
+        }
       </div>
       <div class="field">
         <div class="label-row">
           <label for="password">Password</label>
         </div>
-        <input id="password" name="password" type="password"  formControlName="password" autocomplete="current-password" placeholder="Enter your password"  />
+        <input
+          id="password"
+          name="password"
+          type="password"
+          formControlName="password"
+          autocomplete="current-password"
+          placeholder="Enter your password"
+        />
+        @if (formData.get('password')?.hasError('required') && formData.get('password')?.touched) {
+          <p class="text-[12px] text-red-400">Password Field is required</p>
+        } @else if (
+          formData.get('password')?.hasError('minlength') && formData.get('password')?.touched
+        ) {
+          <p class="text-[12px] text-red-400">Password Have Minimum 5 length needed</p>
+        } @else if (
+          formData.get('password')?.hasError('maxlength') && formData.get('password')?.touched
+        ) {
+          <p class="text-[12px] text-red-400">Password Have Max 10 length needed</p>
+        } @else if (
+          formData.get('password')?.hasError('pattern') && formData.get('password')?.touched
+        ) {
+          <p class="text-[12px] text-red-400">Password Only Have able to put character</p>
+        } @else if (
+          formData?.get('password')?.hasError('backendError') && formData.get('password')?.touched
+        ) {
+          <p class="text-[12px] text-red-400">
+            {{ formData.get('password')?.getError('backendError') || 'hiii' }}
+          </p>
+        }
       </div>
-      <button type="submit" class="w-full bg-blue-500 text-white rounded-xl mt-2 py-2 cursor-pointer">Sign in</button>
+      <button
+        type="submit"
+        class="w-full bg-blue-500 text-white rounded-xl mt-2 py-2 cursor-pointer"
+      >
+        Sign in
+      </button>
     </form>
 
     <p class="foot">New here? <a href="/signup" class="link">Create an account</a></p>

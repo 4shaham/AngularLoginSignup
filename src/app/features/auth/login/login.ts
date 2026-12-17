@@ -13,8 +13,8 @@ export class Login {
   router=inject(Router)
   api=inject(Api)
   formData = new FormGroup({
-    email:new FormControl("",Validators.required),
-    password:new FormControl("",Validators.required),
+    email:new FormControl("",[Validators.required,Validators.email]),
+    password:new FormControl("",[Validators.required,Validators.maxLength(10),Validators.minLength(5), Validators.pattern('^[a-zA-Z ]+$')]),
   })
 
 
@@ -25,15 +25,19 @@ export class Login {
 
  async handleSubmit(){
   try {
-    console.log(this.formData.valid)
-     if(this.formData.valid){
+     if(this.formData.invalid){
+      this.formData.markAllAsTouched();
       return
      }
      const res=await this.api.postApi('/login',this.formData.value)
-      localStorage.setItem("token","data")
-      this.router.navigate(['/'])
-  } catch (error) {
-    
+     localStorage.setItem("token","data")
+     this.router.navigate(['/'])
+  } catch (error:any) {
+        this.formData.markAllAsTouched();
+    this.formData.get("password")?.setErrors({
+      backendError:error?.response?.data?.message
+    })
+
   }
      
   }
